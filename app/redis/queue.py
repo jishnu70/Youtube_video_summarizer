@@ -30,6 +30,7 @@ async def get_queue_pool() -> ArqRedis:
         redis_settings = RedisSettings(
             host=prased_url.hostname or "localhost",
             port=prased_url.port or 6379,
+            username=prased_url.username,
             password=prased_url.password,
             ssl=prased_url.scheme == "rediss",
             conn_timeout=5,
