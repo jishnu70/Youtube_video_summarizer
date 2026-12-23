@@ -6,25 +6,34 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "aiohttp>=3.12.15",
-    "authlib>=1.6.9",
-    "celery>=5.5.3",
+    "arq>=0.25.0",
+    "asyncpg>=0.32.0",
     "fastapi[standard]>=0.116.1",
-    "flower>=2.0.1",
-    "language-tool-python>=2.9.4",
+    "httpx>=0.28.1",
+    "langchain-google-genai>=2.1.10",
     "librosa>=0.11.0",
-    "motor>=3.7.1",
     "openai-whisper>=20250625",
     "pydantic-settings>=2.10.1",
     "pydub>=0.25.1",
     "pyjwt>=2.12.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "redis>=6.4.0",
     "sentencepiece>=0.2.1",
     "soundfile>=0.13.1",
-    "sqlalchemy>=2.0.43",
+    "sqlalchemy[asyncio]>=2.0.43",
+    "sqlmodel>=0.0.48",
     "torch>=2.8.0",
     "torchaudio>=2.8.0",
-    "torchvision>=0.23.0",
-    "transformers>=4.55.2",
     "uvicorn>=0.35.0",
-    "yt-dlp>=2025.8.20",
+    "youtube-transcript-api>=1.2.5",
+    "yt-dlp>=2026.10.26",
+]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+
+[dependency-groups]
+dev = [
+    "pytest-cov>=7.1.0",
 ]
